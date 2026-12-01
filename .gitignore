@@ -1,0 +1,13 @@
+
+# Compiled executable
+gateway
+
+# Object files
+*.o
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Test cache
+.pytest_cache/
