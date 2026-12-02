@@ -122,3 +122,26 @@ This confirms that the gateway successfully relayed a real simulator authorizati
 ## Purpose
 
 This project demonstrates TCP socket programming, bidirectional data forwarding, concurrency, connection management, and integration with an ISO 8583 simulator.
+
+
+## Technical Questions and Answers
+
+### 1. Why can one `recv()` return only part of an ISO 8583 message?
+
+TCP is a byte-stream protocol. It does not preserve application message boundaries. A single `recv()` call may return only part of a message, one complete message, or multiple messages combined. Therefore, the application must handle the received bytes without assuming that each read corresponds to one complete ISO 8583 message.
+
+### 2. What is the difference between the listening socket and an accepted socket?
+
+The listening socket waits for incoming connection requests and remains open to accept new clients. When `accept()` receives a connection, it returns a new socket dedicated to communicating with that specific client. The listening socket continues accepting other connections.
+
+### 3. Why does a successful `send()` not always mean that all requested bytes were sent?
+
+The `send()` system call may transmit fewer bytes than requested, even when it succeeds. It returns the number of bytes actually sent. Therefore, the gateway uses a `sendAll()` function that repeatedly calls `send()` until all bytes have been transmitted or an error occurs.
+
+### 4. How can the gateway serve several long-lived client connections concurrently?
+
+The gateway uses multithreading. The main thread continuously accepts incoming connections, and each client receives an independent worker thread. Each worker establishes its own connection to the authorizer and uses two additional threads for bidirectional data forwarding. This allows multiple client sessions to operate concurrently.
+
+### 5. When one authorizer connection fails, what should happen to the other active clients?
+
+Only the affected client session should be terminated and cleaned up. Its sockets are shut down and its forwarding threads are allowed to finish. Other client sessions have independent connections and threads, so they should continue operating without interruption.
