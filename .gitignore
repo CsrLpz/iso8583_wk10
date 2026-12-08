@@ -1,0 +1,3 @@
+gateway/build/
+.venv/
+gateway/lab.sqlite*
