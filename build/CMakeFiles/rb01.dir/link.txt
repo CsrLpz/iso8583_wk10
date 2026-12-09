@@ -1,0 +1,2 @@
+/usr/bin/ar qc librb01.a CMakeFiles/rb01.dir/src/rb01.cpp.o
+/usr/bin/ranlib librb01.a

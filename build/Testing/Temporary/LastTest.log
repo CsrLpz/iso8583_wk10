@@ -1,0 +1,43 @@
+Start testing: Dec 09 13:22 CST
+----------------------------------------------------------
+1/1 Testing: rb01
+1/1 Test: rb01
+Command: "/home/pyramid/W11D3_Project/build/test_rb01"
+Directory: /home/pyramid/W11D3_Project/build
+"rb01" start time: Dec 09 13:22 CST
+Output:
+----------------------------------------------------------
+PASS valid same month
+PASS valid last day
+PASS valid earlier month
+PASS valid future year
+PASS expired next month
+PASS expired prev year
+PASS expired Dec into Jan
+PASS DE14 month 13
+PASS DE14 month 00
+PASS DE14 not four digits
+PASS DE14 non-digit
+PASS DE13 April 31
+PASS DE13 day 32
+PASS DE13 month 13
+PASS DE13 missing
+PASS Feb 29 leap year
+PASS Feb 29 non-leap
+PASS no DE14 out of scope
+PASS 0100 in scope
+PASS 0200 in scope
+PASS 0210 response exempt
+PASS 0220 advice exempt
+PASS 0420 reversal exempt
+PASS 0430 adv resp exempt
+All RB-01 tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"rb01" end time: Dec 09 13:22 CST
+"rb01" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 13:22 CST

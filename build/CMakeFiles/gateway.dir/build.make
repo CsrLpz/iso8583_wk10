@@ -145,7 +145,9 @@ gateway: CMakeFiles/gateway.dir/src/logger.cpp.o
 gateway: CMakeFiles/gateway.dir/build.make
 gateway: CMakeFiles/gateway.dir/compiler_depend.ts
 gateway: libiso8583_parser.a
+gateway: librb01.a
 gateway: libdatabase.a
+gateway: libiso8583_parser.a
 gateway: /usr/lib/x86_64-linux-gnu/libsqlite3.so
 gateway: CMakeFiles/gateway.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pyramid/W11D3_Project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable gateway"

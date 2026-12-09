@@ -1,3 +1,4 @@
+#include "rb01.hpp"
 #include "session.hpp"
 #include <poll.h>
 #include <sys/socket.h>
@@ -246,6 +247,13 @@ bool valid_luhn(const std::string& pan) {
     return sum%10==0;
 }
 std::string decision(const ParsedMessage& request, Database* db) {
+    //My addition
+    const int receipt_year = [] { std::time_t t = std::time(nullptr); std::tm tm{}; gmtime_r(&t, &tm); return tm.tm_year + 1900; }();
+    std::string rb01 = check_rb01(request, receipt_year);
+    
+    if (!rb01.empty()) return rb01;
+    //
+    
     for(int de : {2,4,11,13,37,42})if(!request.present[de])return "30";
     if(!digits(request.fields[4]) || request.fields[4].size()!=12)return "30";
     if(!digits(request.fields[11]) || request.fields[11].size()!=6 ||
