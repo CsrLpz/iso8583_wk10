@@ -1,0 +1,5 @@
+/home/pyramid/W11D3_Project/build/CMakeFiles/iso8583_parser.dir
+/home/pyramid/W11D3_Project/build/CMakeFiles/gateway.dir
+/home/pyramid/W11D3_Project/build/CMakeFiles/database.dir
+/home/pyramid/W11D3_Project/build/CMakeFiles/edit_cache.dir
+/home/pyramid/W11D3_Project/build/CMakeFiles/rebuild_cache.dir
